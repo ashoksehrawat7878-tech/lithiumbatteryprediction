@@ -29,7 +29,9 @@ def cycle__life():
 @app.route('/explanation')
 def explain():
     return render_template('feature.html')
-
+@app.route('/ed')
+def e():
+     return "Hello"
     
 
 
