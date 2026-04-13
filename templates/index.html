@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Battery Life Predictor</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 30px;
+        width: 450px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #ffffff;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        color: #ddd;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    input {
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        background: rgba(255,255,255,0.1);
+        color: white;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        background: rgba(255,255,255,0.2);
+        box-shadow: 0 0 10px #00f2fe;
+    }
+
+    input::placeholder {
+        color: #bbb;
+    }
+
+    .full-width {
+        grid-column: span 2;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #00f2fe, #4facfe);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🔋 Battery Life Predictor</h2>
+
+```
+<form action="/" method="POST">
+
+    <div class="grid">
+
+        <div class="form-group">
+            <label>IR</label>
+            <input type="number" step="any" name="IR" placeholder="Enter IR" required>
+        </div>
+
+        <div class="form-group">
+            <label>QC</label>
+            <input type="number" step="any" name="QC" placeholder="Enter QC" required>
+        </div>
+
+        <div class="form-group">
+            <label>QD</label>
+            <input type="number" step="any" name="QD" placeholder="Enter QD" required>
+        </div>
+
+        <div class="form-group">
+            <label>Tavg</label>
+            <input type="number" step="any" name="Tavg" placeholder="Average Temp" required>
+        </div>
+
+        <div class="form-group">
+            <label>Tmin</label>
+            <input type="number" step="any" name="Tmin" placeholder="Min Temp" required>
+        </div>
+
+        <div class="form-group">
+            <label>Tmax</label>
+            <input type="number" step="any" name="Tmax" placeholder="Max Temp" required>
+        </div>
+
+        <div class="form-group">
+            <label>Charge Time</label>
+            <input type="number" step="any" name="chargetime" placeholder="Charge Time" required>
+        </div>
+
+        <div class="form-group">
+            <label>Cycle</label>
+            <input type="number" step="any" name="cycle" placeholder="Cycle Number" required>
+        </div>
+
+    </div>
+
+    <button type="submit">Predict Battery Life ⚡</button>
+
+</form>
+```
+
+</div>
+
+</body>
+</html>
