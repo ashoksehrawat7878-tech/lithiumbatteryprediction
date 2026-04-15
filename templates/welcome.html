@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BatteryLife AI - Predict Battery Cycle Life</title>
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="welcome-page">
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    <div class="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <div class="logo-icon">⚡</div>
+            <span>BatteryLife AI</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/predict">Predict</a></li>
+            <li><a href="/explanation">Learn</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="page-wrapper">
+        <section class="hero">
+            <div class="hero-badge">
+                <span>ML-Powered Predictions</span>
+            </div>
+            
+            <h1>
+                Predict Your Battery's
+                <span class="gradient-text">Cycle Life</span>
+            </h1>
+            
+            <p class="hero-description">
+                Harness the power of machine learning to accurately predict battery lifespan. 
+                Input your battery parameters and get instant, reliable predictions.
+            </p>
+            
+            <form method="POST" class="hero-buttons">
+                <button type="submit" name="action" value="predict" class="btn btn-primary">
+                    <span>🔮</span> Start Prediction
+                </button>
+                <button type="submit" name="action" value="explain" class="btn btn-secondary">
+                    <span>📚</span> Learn Parameters
+                </button>
+            </form>
+        </section>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>High Accuracy</h3>
+                <p>Our model is trained on extensive battery data to deliver precise cycle life predictions.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Results</h3>
+                <p>Get predictions in milliseconds. No waiting, no complexity—just fast, reliable insights.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>Scientific Approach</h3>
+                <p>Built on proven electrochemical parameters and validated machine learning techniques.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

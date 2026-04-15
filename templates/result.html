@@ -1,93 +1,78 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Prediction Result</title>
-
-<style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Poppins', sans-serif;
-    }
-
-    body {
-        height: 100vh;
-        background: linear-gradient(135deg, #141e30, #243b55);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .card {
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(12px);
-        border-radius: 20px;
-        padding: 40px;
-        width: 400px;
-        text-align: center;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-        border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    h1 {
-        color: #ffffff;
-        margin-bottom: 20px;
-    }
-
-    .result {
-        font-size: 40px;
-        font-weight: bold;
-        background: linear-gradient(135deg, #00f2fe, #4facfe);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin: 20px 0;
-    }
-
-    p {
-        color: #ccc;
-        margin-bottom: 30px;
-    }
-
-    .btn {
-        padding: 12px 20px;
-        border: none;
-        border-radius: 10px;
-        background: linear-gradient(135deg, #00f2fe, #4facfe);
-        color: white;
-        font-size: 16px;
-        cursor: pointer;
-        transition: 0.3s;
-        text-decoration: none;
-    }
-
-    .btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-    }
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - BatteryLife AI</title>
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-
 <body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    <div class="particles"></div>
 
-<div class="card">
-    <h1>🔋 Prediction Result</h1>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <div class="logo-icon">⚡</div>
+            <span>BatteryLife AI</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/predict">Predict</a></li>
+            <li><a href="/explanation">Learn</a></li>
+        </ul>
+    </nav>
 
-```
-<p>Your predicted battery cycle life is:</p>
+    <!-- Main Content -->
+    <main class="page-wrapper">
+        <div class="result-container">
+            <div class="result-card">
+                <div class="result-card-inner">
+                    <div class="result-icon">✨</div>
+                    
+                    <p class="result-label">Predicted Remaining Cycle Life</p>
+                    
+                    <h1 class="result-value" data-value="{{ val }}">0</h1>
+                    
+                    <p class="result-unit">cycles remaining</p>
+                    
+                    <!-- Battery Visualization -->
+                    <div class="battery-visual">
+                        <div class="battery-container">
+                            <div class="battery-level" data-level="{% if val > 1000 %}95{% elif val > 500 %}75{% elif val > 200 %}50{% elif val > 100 %}30{% else %}15{% endif %}" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-status">
+                        <span>✓</span>
+                        {% if val > 500 %}
+                            Excellent Battery Health
+                        {% elif val > 200 %}
+                            Good Battery Health
+                        {% elif val > 100 %}
+                            Moderate Battery Health
+                        {% else %}
+                            Consider Battery Replacement
+                        {% endif %}
+                    </div>
+                    
+                    <div class="result-actions">
+                        <a href="/predict" class="btn btn-primary">
+                            <span>🔄</span> New Prediction
+                        </a>
+                        <a href="/explanation" class="btn btn-secondary">
+                            <span>📚</span> Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
 
-<div class="result">
-    {{ val }}
-</div>
-
-<a href="/" class="btn">🔄 Predict Again</a>
-```
-
-</div>
-
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>

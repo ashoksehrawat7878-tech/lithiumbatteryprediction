@@ -1,137 +1,202 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Battery Feature Insights</title>
-
-<style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Poppins', sans-serif;
-    }
-
-    body {
-        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-        color: white;
-        padding: 40px;
-    }
-
-    h1 {
-        text-align: center;
-        margin-bottom: 40px;
-        letter-spacing: 1px;
-    }
-
-    .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 20px;
-    }
-
-    .card {
-        background: rgba(255, 255, 255, 0.05);
-        border-radius: 15px;
-        padding: 20px;
-        backdrop-filter: blur(12px);
-        transition: 0.3s;
-        border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .card:hover {
-        transform: translateY(-8px) scale(1.03);
-        box-shadow: 0 15px 30px rgba(0,0,0,0.4);
-    }
-
-    .card h2 {
-        margin-bottom: 10px;
-        color: #00f2fe;
-    }
-
-    .card p {
-        font-size: 14px;
-        color: #ddd;
-        line-height: 1.5;
-    }
-
-    .highlight {
-        margin-top: 40px;
-        padding: 30px;
-        border-radius: 20px;
-        text-align: center;
-        background: linear-gradient(135deg, #00f2fe, #4facfe);
-        color: #000;
-        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
-    }
-
-    .highlight h2 {
-        margin-bottom: 10px;
-    }
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Battery Parameters - BatteryLife AI</title>
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-
 <body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    <div class="particles"></div>
 
-<h1>🔋 Battery Feature Explanation</h1>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <div class="logo-icon">⚡</div>
+            <span>BatteryLife AI</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/predict">Predict</a></li>
+            <li><a href="/explanation">Learn</a></li>
+        </ul>
+    </nav>
 
-<div class="grid">
+    <!-- Main Content -->
+    <main class="page-wrapper">
+        <div class="explanation-container">
+            <div class="explanation-header">
+                <h1><span class="gradient-text">Battery Parameters</span> Explained</h1>
+                <p>Understanding each parameter helps you make accurate predictions and better interpret the results.</p>
+            </div>
 
-```
-<div class="card">
-    <h2>IR (Internal Resistance)</h2>
-    <p>Measures resistance inside the battery. Higher IR reduces efficiency and indicates aging.</p>
-</div>
+            <div class="parameters-grid">
+                <!-- Internal Resistance -->
+                <div class="parameter-card">
+                    <div class="parameter-header">
+                        <div class="parameter-icon">🔌</div>
+                        <div>
+                            <div class="parameter-name">Internal Resistance</div>
+                            <div class="parameter-abbr">IR</div>
+                        </div>
+                    </div>
+                    <p class="parameter-description">
+                        The opposition to current flow within the battery. Higher internal resistance indicates 
+                        degradation and reduces the battery's ability to deliver power efficiently. It's measured 
+                        using impedance spectroscopy or DC pulse methods.
+                    </p>
+                    <div class="parameter-range">
+                        <span>📊</span> Typical range: 0.01 - 0.05 Ω
+                    </div>
+                </div>
 
-<div class="card">
-    <h2>QC (Charge Capacity)</h2>
-    <p>Total charge the battery can store during charging phase.</p>
-</div>
+                <!-- Charge Capacity -->
+                <div class="parameter-card">
+                    <div class="parameter-header">
+                        <div class="parameter-icon">🔋</div>
+                        <div>
+                            <div class="parameter-name">Charge Capacity</div>
+                            <div class="parameter-abbr">QC</div>
+                        </div>
+                    </div>
+                    <p class="parameter-description">
+                        The total amount of electric charge the battery can accept during charging. This value 
+                        decreases as the battery ages due to loss of active material and side reactions. 
+                        It's a key indicator of remaining useful life.
+                    </p>
+                    <div class="parameter-range">
+                        <span>📊</span> Typical range: 0.8 - 1.2 Ah
+                    </div>
+                </div>
 
-<div class="card">
-    <h2>QD (Discharge Capacity)</h2>
-    <p>Amount of energy delivered during discharge. Lower QD means reduced performance.</p>
-</div>
+                <!-- Discharge Capacity -->
+                <div class="parameter-card">
+                    <div class="parameter-header">
+                        <div class="parameter-icon">⚡</div>
+                        <div>
+                            <div class="parameter-name">Discharge Capacity</div>
+                            <div class="parameter-abbr">QD</div>
+                        </div>
+                    </div>
+                    <p class="parameter-description">
+                        The total electric charge delivered during discharge. The difference between charge 
+                        and discharge capacity (coulombic efficiency) reveals side reactions and aging mechanisms. 
+                        Capacity fade is the primary end-of-life criterion.
+                    </p>
+                    <div class="parameter-range">
+                        <span>📊</span> Typical range: 0.8 - 1.2 Ah
+                    </div>
+                </div>
 
-<div class="card">
-    <h2>Tavg (Average Temperature)</h2>
-    <p>Average temperature during operation. High temperature accelerates degradation.</p>
-</div>
+                <!-- Average Temperature -->
+                <div class="parameter-card">
+                    <div class="parameter-header">
+                        <div class="parameter-icon">🌡️</div>
+                        <div>
+                            <div class="parameter-name">Average Temperature</div>
+                            <div class="parameter-abbr">Tavg</div>
+                        </div>
+                    </div>
+                    <p class="parameter-description">
+                        The mean operating temperature during cycling. Temperature significantly affects 
+                        battery degradation—higher temperatures accelerate chemical reactions that cause aging, 
+                        while very low temperatures can cause lithium plating.
+                    </p>
+                    <div class="parameter-range">
+                        <span>📊</span> Optimal range: 20 - 35 °C
+                    </div>
+                </div>
 
-<div class="card">
-    <h2>Tmin (Minimum Temperature)</h2>
-    <p>Lowest temperature experienced by the battery during a cycle.</p>
-</div>
+                <!-- Minimum Temperature -->
+                <div class="parameter-card">
+                    <div class="parameter-header">
+                        <div class="parameter-icon">❄️</div>
+                        <div>
+                            <div class="parameter-name">Minimum Temperature</div>
+                            <div class="parameter-abbr">Tmin</div>
+                        </div>
+                    </div>
+                    <p class="parameter-description">
+                        The lowest temperature recorded during operation. Low temperatures increase internal 
+                        resistance and can cause lithium plating during charging, which permanently damages 
+                        the battery. Critical for cold climate applications.
+                    </p>
+                    <div class="parameter-range">
+                        <span>📊</span> Safe minimum: > 0 °C
+                    </div>
+                </div>
 
-<div class="card">
-    <h2>Tmax (Maximum Temperature)</h2>
-    <p>Highest temperature reached. Critical for safety and lifespan.</p>
-</div>
+                <!-- Maximum Temperature -->
+                <div class="parameter-card">
+                    <div class="parameter-header">
+                        <div class="parameter-icon">🔥</div>
+                        <div>
+                            <div class="parameter-name">Maximum Temperature</div>
+                            <div class="parameter-abbr">Tmax</div>
+                        </div>
+                    </div>
+                    <p class="parameter-description">
+                        The highest temperature recorded during operation. Excessive heat accelerates 
+                        electrolyte decomposition, SEI layer growth, and can cause thermal runaway in 
+                        extreme cases. Temperature management is crucial for longevity.
+                    </p>
+                    <div class="parameter-range">
+                        <span>📊</span> Safe maximum: < 45 °C
+                    </div>
+                </div>
 
-<div class="card">
-    <h2>Charge Time</h2>
-    <p>Time taken to fully charge the battery. Longer time may indicate inefficiency.</p>
-</div>
+                <!-- Charge Time -->
+                <div class="parameter-card">
+                    <div class="parameter-header">
+                        <div class="parameter-icon">⏱️</div>
+                        <div>
+                            <div class="parameter-name">Charge Time</div>
+                            <div class="parameter-abbr">CT</div>
+                        </div>
+                    </div>
+                    <p class="parameter-description">
+                        The duration required to fully charge the battery. Changes in charge time indicate 
+                        shifts in internal resistance and capacity. Fast charging can accelerate degradation 
+                        if not properly managed with thermal controls.
+                    </p>
+                    <div class="parameter-range">
+                        <span>📊</span> Varies by charging protocol
+                    </div>
+                </div>
 
-<div class="card">
-    <h2>Cycle</h2>
-    <p>Number of charge-discharge cycles completed. More cycles = more wear.</p>
-</div>
-```
+                <!-- Current Cycle -->
+                <div class="parameter-card">
+                    <div class="parameter-header">
+                        <div class="parameter-icon">🔄</div>
+                        <div>
+                            <div class="parameter-name">Current Cycle</div>
+                            <div class="parameter-abbr">Cycle #</div>
+                        </div>
+                    </div>
+                    <p class="parameter-description">
+                        The number of complete charge-discharge cycles completed. While not directly causing 
+                        degradation, cycle count correlates with wear. Combined with other parameters, it 
+                        helps the model understand the battery's usage history.
+                    </p>
+                    <div class="parameter-range">
+                        <span>📊</span> Typical lifespan: 500 - 2000 cycles
+                    </div>
+                </div>
+            </div>
 
-</div>
+            <div class="text-center mt-4">
+                <a href="/predict" class="btn btn-primary">
+                    <span>🔮</span> Start Prediction
+                </a>
+            </div>
+        </div>
+    </main>
 
-<div class="highlight">
-    <h2>⚡ Cycle Life (Target)</h2>
-    <p>
-        Cycle Life represents the total number of charge-discharge cycles a battery can perform 
-        before its capacity drops below a usable level. It is the key indicator of battery health 
-        and longevity.
-    </p>
-</div>
-
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
